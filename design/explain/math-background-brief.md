@@ -1,0 +1,3 @@
+# Math Used
+
+Based on the design in `checkpoint-design-1.md`, explain each math equation used, where it came from, what the variables mean, etc....  Include any other math needed but not specifically mentioned in the doc.  This is both educational and to prevent comprehension debt.  Be creative in how you format the output.  Is should be as short as possible but detailed enough that the reader will learn from it.  Save as `math-background.md`

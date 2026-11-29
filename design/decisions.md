@@ -11,6 +11,71 @@ that was condensed away.
 
 ---
 
+## Checkpoint 1: the design to 1.0
+
+Approved 2026-11-28, all recommendations as written. Not a stage: it sets
+the map every stage from 4 on is drafted from. Full document:
+[plan/checkpoint-1.md](plan/checkpoint-1.md), kept in the repo (not
+condensed and deleted like a stage draft), because later drafts cite its
+sections. The math it uses is explained in
+[explain/math-background.md](explain/math-background.md).
+
+### Problem
+
+Stages 0–3 built a sound engine for one balance and one return. The goal is
+accurate, trustworthy projections of a real household: several account
+types, ladders, income with different tax and COLA rules, expenses and
+debts, federal and state tax, Medicare, couples and the survivor years. The
+roadmap needed a complete design first, so that each stage fits the next
+without rework, and so that every number stays explainable to a reviewer
+and a user.
+
+### Decisions
+
+| # | Decision | Chosen | Rejected |
+|---|---|---|---|
+| D1 | Positioning | A verifiable simulator with policies (withdrawal order, conversions, spending rule) that callers choose or search | An LP optimizer ([research/learn-owl.md](research/learn-owl.md)) |
+| D2 | Money movement | A ledger: every movement is an entry with a rule id; `move` is the only primitive; the two equations become a trial balance per node | `deposit`/`withdrawUpTo` with per-account equations checked by hand |
+| D3 | Inflation | A per-year price index on the schedule from stage 4 | Waiting for varying inflation (stage 10) |
+| D4 | Returns | Real rates; one uniform rate for market assets by default; asset classes opt-in; contractual rates for ladders, cash, annuities | A rate per account (the stage 6 draft's leaning): it embeds an asset-location bet |
+| D5 | Planning rate | A separate `planningRate`, default the safe real yield | Reusing the growth rate |
+| D6 | Ladders | A first-class holding defined by rungs and yield, its balance derived as present value | The draft's account + distribution + order exclusion |
+| D7 | Spending | Floor and upside (ABW on what's left above the floor's cost); guardrails a second policy; `fixed` the default | VPW on the whole portfolio; guardrails only |
+| D8 | Tax solve | Bisection with a convergence proof and a runtime guard; a breakpoint walk as the test oracle | The draft's fixed-point loop |
+| D9 | RMD above a ladder's rung | From market traditional accounts first, then a pro-rata rung sale | An error |
+| D10 | State tax | A caller-supplied profile; no state tables in core | Built-in tables for every state |
+| D11 | `household` | Required from stage 5 | Optional with defaults |
+| D12 | Disclosures | `result.disclosures` lists defaults and extrapolations the engine applied | None |
+| D13 | Summary totals | Real totals first, nominal kept | Nominal only |
+| D14 | Content as data | `RULES`, `GLOSSARY`, `FIELDS` exported; coverage tests tie them to the code | Docs written separately |
+| D15 | Survivor | Full transition at the first death | Deferring it |
+| D16 | Roadmap | Stages 4–11 in [README.md](README.md#roadmap) | Stage 6 as one stage |
+| D17 | Housekeeping | Owl review moved to `research/`; this entry | — |
+
+### How stages are built from here
+
+Each stage is drafted from the map, built in small slices that each leave
+`main` finished, and reviewed for understanding as well as correctness. The
+process is in [README.md](README.md#building-a-stage).
+
+### Breaking changes (planned)
+
+Stage 4: the row shape (grouped fields) and `assumptions.returnRate`
+(becomes a real rate). Stage 5: `portfolio.startBalance` becomes `accounts`,
+and `household` becomes required. Stage 8: `spending.annual` is replaced by
+`expenses` after one stage with a compatibility shim. Each stage's draft
+lists its own.
+
+### Superseded
+
+[drafts/accounts-taxes.md](drafts/accounts-taxes.md) is superseded by
+decisions D4, D6 and D8. It stays as input to the stage 5 and 6 drafts,
+which take its domain notes (cost basis, RMD tables and aggregation,
+unindexed thresholds, wages vs contributions, filing status, 59½) and its
+TIPS ladder test case, and is deleted when they're approved.
+
+---
+
 ## Stage 3: Household and age
 
 Accepted and implemented 2026-11-26, following the draft's leanings. Full

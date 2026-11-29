@@ -19,10 +19,15 @@ a number of years. Later stages (accounts, taxes, etc.) are listed in the
 - **Rates are decimals:** `0.05` means 5%.
 - **Money is a `number` in dollars.** Don't round inside the calculation;
   round only when displaying.
-- **Amounts are nominal by default:** all amounts are nominal (dollars of that
-  year) unless the name ends in `Real`, which means year-0 dollars. Input
-  amounts (`spending.annual`, a flow's `amount`) are stated in today's
-  (year-1) dollars and grown to each year's nominal amount.
+- **Today's dollars** means prices at the start of year 1. Input amounts
+  (`spending.annual`, a flow's `amount`) are stated in today's dollars and
+  grown to each year's nominal amount.
+- **Amounts are nominal by default:** all output amounts are nominal (dollars
+  of that year) unless the name ends in `Real`, which means today's dollars.
+  Money moves at the start of each year, so year `n`'s spending and flows are
+  at year-`n` prices, `(1 + inflation)^(n - 1)` times today's, while its end
+  balance is at the end of year `n`, `(1 + inflation)^n` times today's. So
+  `endBalanceReal = endBalance / (1 + inflation)^year`.
 
 ## API
 
@@ -70,7 +75,7 @@ type Indexing = "inflation" | "none" | { rate: number };
 
 interface FlowBase {
   id: string;            // unique; keys the per-flow output
-  amount: number;        // >= 0, in year-1 (today's) dollars
+  amount: number;        // >= 0, in today's dollars
   fromYear?: number;     // first active calendar year, inclusive; default: startYear
   toYear?: number;       // last active calendar year, inclusive; default: last projection year
   person?: string;       // id of the person the flow belongs to; none = joint
@@ -176,7 +181,7 @@ interface ProjectionYear {
   surplus: number;         // income above spending, reinvested
   growth: number;          // investment return earned this year
   endBalance: number;      // nominal
-  endBalanceReal: number;  // in year-0 dollars: endBalance / (1 + inflation)^year
+  endBalanceReal: number;  // in today's dollars: endBalance / (1 + inflation)^year
 }
 
 interface ProjectionSummary {
@@ -221,7 +226,7 @@ balance     += growth
 endBalance   = balance
 ```
 
-(Step 2, RMDs, arrives in stage 6.)
+(Step 2, RMDs, arrives in stage 5.)
 
 - Year 1 uses spending and flow amounts as given. Growth by inflation or
   indexing starts in year 2.
@@ -314,7 +319,22 @@ tests are listed in [validation.md](validation.md#testing).
   start; recovery after depletion; `firstShortfallYear` staying at the first
   short year.
 - Every projection in both files is checked against the two yearly equations
-  by `tests/helpers/equations.ts`.
+  by `tests/helpers/equations.ts`. Amounts are compared within one shared
+  tolerance (`tests/helpers/tolerance.ts`): relative `1e-9`, with an absolute
+  floor of `1e-6` dollars, so floating-point noise never fails a test.
+- **Golden outputs.** Each input in `tests/fixtures/` (the CLI examples, both
+  worked examples above, the couple from [Household and age](#household-and-age),
+  and a plan that runs out and recovers) has its saved result beside it as
+  `<name>.golden.json`. `tests/engine/golden.test.ts` projects every fixture
+  and requires the golden to match, so a refactor that should change no
+  number proves it. Goldens are rewritten only on purpose, with
+  `bun run golden:update [name…]`, and the diff is reviewed as values.
+- **Property tests.** `tests/engine/properties.test.ts` projects 500 seeded
+  random plans (`tests/helpers/random.ts`) and checks that each is accepted
+  by validation, satisfies both equations, has one row per year, and is
+  deterministic without changing its input. A failure names its seed:
+  `SEED=<n> bun test properties` reruns it alone, and
+  `bun tests/helpers/random.ts <n>` prints the plan.
 - `tests/engine/schedulebuilder.test.ts` also covers the household: each
   row's `ages`, and a couple's age-dated flows resolved through
   `buildSchedule`.

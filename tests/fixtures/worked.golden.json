@@ -1,0 +1,93 @@
+{
+  "years": [
+    {
+      "year": 1,
+      "calendarYear": 2026,
+      "spending": 60000,
+      "income": 20000,
+      "contributions": 10000,
+      "flows": {
+        "pension": 20000,
+        "ss": 0,
+        "savings": 10000
+      },
+      "ages": {},
+      "startBalance": 500000,
+      "withdrawal": 40000,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 23500,
+      "endBalance": 493500,
+      "endBalanceReal": 479126.213592233
+    },
+    {
+      "year": 2,
+      "calendarYear": 2027,
+      "spending": 61800,
+      "income": 20000,
+      "contributions": 10000,
+      "flows": {
+        "pension": 20000,
+        "ss": 0,
+        "savings": 10000
+      },
+      "ages": {},
+      "startBalance": 493500,
+      "withdrawal": 41800,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 23085,
+      "endBalance": 484785,
+      "endBalanceReal": 456956.3578094071
+    },
+    {
+      "year": 3,
+      "calendarYear": 2028,
+      "spending": 63654,
+      "income": 45461.6,
+      "contributions": 0,
+      "flows": {
+        "pension": 20000,
+        "ss": 25461.6,
+        "savings": 0
+      },
+      "ages": {},
+      "startBalance": 484785,
+      "withdrawal": 18192.4,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 23329.63,
+      "endBalance": 489922.23,
+      "endBalanceReal": 448348.2425162003
+    },
+    {
+      "year": 4,
+      "calendarYear": 2029,
+      "spending": 65563.62,
+      "income": 46225.448000000004,
+      "contributions": 0,
+      "flows": {
+        "pension": 20000,
+        "ss": 26225.448,
+        "savings": 0
+      },
+      "ages": {},
+      "startBalance": 489922.23,
+      "withdrawal": 19338.17199999999,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 23529.2029,
+      "endBalance": 494113.26089999994,
+      "endBalanceReal": 439013.2325130356
+    }
+  ],
+  "summary": {
+    "endBalance": 494113.26089999994,
+    "endBalanceReal": 439013.2325130356,
+    "totalWithdrawn": 119330.57199999999,
+    "totalShortfall": 0,
+    "totalIncome": 131687.048,
+    "totalContributions": 20000,
+    "firstShortfallYear": null
+  }
+}

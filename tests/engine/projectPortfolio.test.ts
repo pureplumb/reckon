@@ -128,6 +128,22 @@ describe("withdrawals and growth", () => {
         });
     });
 
+    // Independent of the formula above: when the return equals inflation and
+    // nothing moves, the money keeps its value, so the real balance stays at
+    // the start balance. Dividing by (1 + inflation)^(year - 1) would show
+    // 3% real growth instead.
+    test("real balance is flat when the return equals inflation", () => {
+        const { years } = project({
+            assumptions: { returnRate: 0.03, inflationRate: 0.03 },
+            spending: { annual: 0 },
+            timeline: { years: 10 },
+        });
+        years.forEach((y) => {
+            expect(y.endBalance).toBeCloseTo(1_000_000 * 1.03 ** y.year);
+            expect(y.endBalanceReal).toBeCloseTo(1_000_000);
+        });
+    });
+
     test("summary totals match the yearly rows", () => {
         const { years, summary } = project({ timeline: { years: 30 } });
         expect(summary.endBalance).toBe(years.at(-1)!.endBalance);

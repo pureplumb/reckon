@@ -7,7 +7,7 @@ export interface ProjectionYear extends ScheduleYear {
     surplus: number; // income above spending, reinvested
     growth: number; // investment return earned this year
     endBalance: number; // nominal
-    endBalanceReal: number; // in year-0 dollars: endBalance / (1 + inflation)^year
+    endBalanceReal: number; // in today's dollars: endBalance / (1 + inflation)^year
 }
 
 export interface ProjectionSummary {

@@ -1,0 +1,16 @@
+{
+  "timeline": {
+    "startYear": 2026,
+    "years": 16
+  },
+  "assumptions": {
+    "returnRate": 0.045,
+    "inflationRate": 0.03
+  },
+  "portfolio": {
+    "startBalance": 790000
+  },
+  "spending": {
+    "annual": 60000
+  }
+}

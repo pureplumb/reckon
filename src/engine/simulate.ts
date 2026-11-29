@@ -23,7 +23,7 @@ export const simulateYear = (
     // 1. flows: contributions land first, so they can fund this year's spending
     depositContributions(state, s.contributions);
 
-    // 2. RMDs arrive in stage 6
+    // 2. RMDs arrive in stage 5
 
     // 3. spending: net against income, withdraw the rest
     // This will be a bigger stage:

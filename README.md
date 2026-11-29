@@ -46,8 +46,9 @@ input ──► validate ──► buildSchedule ──► simulate ──► re
 A few conventions to know:
 
 - **Rates are decimals:** `0.05` means 5%.
-- **Input amounts are in today's dollars** (year 1) and grow each year with
-  inflation, or as the flow's `indexing` says. Output amounts are nominal
+- **Input amounts are in today's dollars** (prices at the start of year 1)
+  and grow each year with inflation, or as the flow's `indexing` says.
+  Output amounts are nominal
   (dollars of that year), except fields ending in `Real`, which are in today's
   dollars.
 - **Years:** `fromYear` and `toYear` on a flow are calendar years (`2028`).
@@ -218,3 +219,8 @@ Start with [design/README.md](design/README.md):
 - [decisions.md](design/decisions.md): why each finished stage was designed
   the way it was
 - [drafts/](design/drafts/): stages being designed
+- [plan/checkpoint-1.md](design/plan/checkpoint-1.md): the approved design
+  to 1.0, which the stage drafts are written from
+- [explain/](design/explain/): explainers, including
+  [math-background.md](design/explain/math-background.md), every equation
+  the design uses

@@ -3,7 +3,7 @@ import type { Indexing } from "../../core/indexing";
 // Fields shared by every kind of flow. Never used on its own.
 export interface FlowBase {
     id: string; // unique; used in per-flow output and error messages
-    amount: number; // >= 0, in year-1 (today's) dollars; see Decision 5
+    amount: number; // >= 0, in today's dollars; see Decision 5
     fromYear?: number; // first active calendar year, inclusive; default: startYear; see Decision 6
     toYear?: number; // last active calendar year, inclusive; default: last projection year
     person?: string; // id of the person the flow belongs to; none = joint; see Decisions 4 and 9

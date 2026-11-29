@@ -47,10 +47,11 @@ src/
     └── project.ts              projectPortfolio
 
 tests/                          mirrors src/
-├── helpers/                    the yearly-equation check
+├── helpers/                    the yearly-equation check, tolerance, goldens, seeded random plans
+├── fixtures/                   example inputs and their golden outputs (<name>.golden.json)
 ├── core/<file>.test.ts
 ├── topics/<topic>/<file>.test.ts
-└── engine/                     projectPortfolio, simulate, summarize, schedulebuilder
+└── engine/                     projectPortfolio, simulate, summarize, schedulebuilder, golden, properties
 ```
 
 ### Topic modules
@@ -72,8 +73,8 @@ timeline has no steps), so flow validation is always in
 |---|---|---|
 | Timeline | `topics/timeline/` | 0 |
 | Assumptions | `topics/assumptions/` | 0 |
-| Portfolio | `topics/portfolio/` | 0 (stage 6 adds accounts) |
-| Spending | `topics/spending/` | 0 (stage 5 extends it) |
+| Portfolio | `topics/portfolio/` | 0 (stage 5 adds accounts) |
+| Spending | `topics/spending/` | 0 (stage 8 adds expenses; stage 9 spending policies) |
 | Cash flows | `topics/flows/` | 2 |
 | Household (ages) | `topics/household/` | 3 |
 | Accounts | `topics/accounts/` | 6 |
@@ -135,11 +136,11 @@ the top level:
 interface ProjectionInput {
   timeline:    { startYear: number; years: number };
   assumptions: { returnRate: number; inflationRate: number };
-  portfolio:   { startBalance: number };  // stage 6: { accounts: Account[] }
-  spending:    { annual: number };        // stage 5: essential, discretionary, guardrails
+  portfolio:   { startBalance: number };  // stage 5: accounts: Account[]
+  spending:    { annual: number };        // stage 8: expenses; stage 9: spending policy
   flows?:      CashFlow[];
   household?: { people: Person[] };      // stage 3
-  // stage 6:  tax: { ... }
+  // stage 6:  tax: { ... }  (all planned groups: plan/checkpoint-1.md §4)
 }
 ```
 
@@ -158,7 +159,7 @@ schedule holds the planned amounts, and `simulate` can adjust them as the
 portfolio changes.
 
 The split lets builders be tested without any balance calculation, and lets
-Monte Carlo (stage 7) build the schedule once and simulate it many times.
+Monte Carlo (stage 10) build the schedule once and simulate it many times.
 
 ### The years to project
 
@@ -199,7 +200,7 @@ const buildSchedule = (input: ProjectionInput): ScheduleYear[] => {
     ...flowForYear(input.flows ?? [], y, input.timeline, input.assumptions.inflationRate, birthYears),
                                                              // income, contributions, flows
     ...agesFor(input.household, y),                          // ages
-    // stage 6: ...rmdPercentFor(…, y), ...returnRatesFor(input.portfolio, y)
+    // stage 4: priceIndex, alive; stage 5: ...rmdDivisorFor(…, y), ladder rungs
   }));
 };
 ```
@@ -231,16 +232,16 @@ Some planned features look like schedule items but belong in `simulate`:
 | Spending, income, contributions (stage 2) | schedule | Fixed by the input |
 | Social Security claiming age, pension start (stages 3–4) | schedule | Fixed by dates and ages |
 | Return rate per year and per account (stages 6–7) | schedule | Fixed by the input or a generated sequence |
-| RMD percentage (stage 6) | schedule | Fixed by age and the IRS table |
-| Account balances (stage 6) | `simulate` | Each year's withdrawal is capped by the balance, which depends on earlier withdrawals |
-| RMD amount (stage 6) | `simulate` | The percentage × last year-end balance |
+| RMD divisor (stage 5) | schedule | Fixed by age and the IRS table |
+| Account balances (stage 5) | `simulate` | Each year's withdrawal is capped by the balance, which depends on earlier withdrawals |
+| RMD amount (stage 5) | `simulate` | Last year-end balance ÷ the divisor |
 | Taxes (stage 6) | `simulate` | Depend on how much is withdrawn, and from which account |
-| Spending guardrails (stage 5) | `simulate` | Cut spending after a bad year |
+| Spending guardrails (stage 9) | `simulate` | Cut spending after a bad year |
 
 ## 3. Simulation: year steps in a fixed order
 
 `simulate` keeps balances in a state object keyed by account (a single
-`default` account until stage 6). It lives in `core/state.ts`, not in
+`default` account until stage 5). It lives in `core/state.ts`, not in
 `engine`, so that every topic's steps can use it without breaking the
 [dependency rule](#dependency-rule):
 
@@ -274,9 +275,9 @@ the finished rows (`summarize`), with no running totals.
 |---|---|---|---|---|
 | 1 | `depositContributions` | flows | 2 | Adds the year's contributions to the portfolio |
 | 2 | `takeRmds` | tax | 6 | Forced withdrawals from traditional accounts. Before step 3 because RMDs count toward spending |
-| 3 | `withdrawForSpending` | spending | 2 | `need = spending - income` (stage 6: minus RMDs, plus taxes); withdraws up to the balance; returns withdrawal, shortfall and surplus. Stage 6 adds withdrawal order and the tax gross-up here |
-| 4 | `reinvest` | flows | 2 | Puts income above spending (surplus) back in. Stage 6: also excess RMDs |
-| 5 | `grow` | portfolio | 2 | Applies the return and returns the growth. Stage 6: per account |
+| 3 | `withdrawForSpending` | spending | 2 | `need = spending - income` (stage 5: minus RMDs; stage 6: plus taxes); withdraws up to the balance; returns withdrawal, shortfall and surplus. Stage 5 adds the withdrawal policy and stage 6 the tax gross-up here |
+| 4 | `reinvest` | flows | 2 | Puts income above spending (surplus) back in. Stage 5: also excess RMDs |
+| 5 | `grow` | portfolio | 2 | Applies the return and returns the growth. Stage 5: per account |
 
 Stage 2's per-year algorithm is in
 [projection.md](projection.md#algorithm).
@@ -306,7 +307,7 @@ income + withdrawals + shortfall = spending + taxes + reinvested
 endBalance = startBalance + contributions + reinvested - withdrawals + growth
 ```
 
-| Term | Stage 2 | Stage 6 adds |
+| Term | Stage 2 | Stages 5–6 add |
 |---|---|---|
 | `withdrawals` | the withdrawal for spending | RMDs; the tax gross-up |
 | `taxes` | 0 | tax on income and withdrawals |
@@ -324,7 +325,7 @@ endBalance = startBalance + contributions + reinvested - withdrawals + growth
 - Totals stay as they are (`startBalance`, `endBalance`, `endBalanceReal`,
   `withdrawal`), summed across accounts.
 - Rows will widen as stages add fields. Group them (`row.balances`,
-  `row.cash`) when stage 6 adds per-account fields, not before.
+  `row.cash`) in stage 4, ahead of the per-account fields of stage 5 (plan/checkpoint-1.md §9.1).
 
 ## Adding a stage: checklist
 
@@ -342,6 +343,8 @@ A stage doc is a draft in `design/drafts/` (see
 7. **Output:** new fields on rows and the summary.
 8. **Breaking changes**, if any.
 9. **Decisions:** each open question, the options, and the choice once made.
+10. **Slices:** the slice plan with a progress checklist, and each slice's
+    worked example (see [README.md](README.md#building-a-stage)).
 
 When the stage is implemented:
 

@@ -1,0 +1,319 @@
+{
+  "years": [
+    {
+      "year": 1,
+      "calendarYear": 2026,
+      "spending": 60000,
+      "income": 60000,
+      "contributions": 0,
+      "flows": {
+        "tips": 60000
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 2,
+      "calendarYear": 2027,
+      "spending": 61800,
+      "income": 61800,
+      "contributions": 0,
+      "flows": {
+        "tips": 61800
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 3,
+      "calendarYear": 2028,
+      "spending": 63654,
+      "income": 63654,
+      "contributions": 0,
+      "flows": {
+        "tips": 63654
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 4,
+      "calendarYear": 2029,
+      "spending": 65563.62,
+      "income": 65563.62,
+      "contributions": 0,
+      "flows": {
+        "tips": 65563.62
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 5,
+      "calendarYear": 2030,
+      "spending": 67530.52859999999,
+      "income": 67530.52859999999,
+      "contributions": 0,
+      "flows": {
+        "tips": 67530.52859999999
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 6,
+      "calendarYear": 2031,
+      "spending": 69556.44445799998,
+      "income": 69556.44445799998,
+      "contributions": 0,
+      "flows": {
+        "tips": 69556.44445799998
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 7,
+      "calendarYear": 2032,
+      "spending": 71643.13779174,
+      "income": 71643.13779174,
+      "contributions": 0,
+      "flows": {
+        "tips": 71643.13779174
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 8,
+      "calendarYear": 2033,
+      "spending": 73792.4319254922,
+      "income": 73792.4319254922,
+      "contributions": 0,
+      "flows": {
+        "tips": 73792.4319254922
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 9,
+      "calendarYear": 2034,
+      "spending": 76006.20488325696,
+      "income": 76006.20488325696,
+      "contributions": 0,
+      "flows": {
+        "tips": 76006.20488325696
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 10,
+      "calendarYear": 2035,
+      "spending": 78286.39102975467,
+      "income": 78286.39102975467,
+      "contributions": 0,
+      "flows": {
+        "tips": 78286.39102975467
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 11,
+      "calendarYear": 2036,
+      "spending": 80634.98276064731,
+      "income": 80634.98276064731,
+      "contributions": 0,
+      "flows": {
+        "tips": 80634.98276064731
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 12,
+      "calendarYear": 2037,
+      "spending": 83054.03224346673,
+      "income": 83054.03224346673,
+      "contributions": 0,
+      "flows": {
+        "tips": 83054.03224346673
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 13,
+      "calendarYear": 2038,
+      "spending": 85545.65321077072,
+      "income": 85545.65321077072,
+      "contributions": 0,
+      "flows": {
+        "tips": 85545.65321077072
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 14,
+      "calendarYear": 2039,
+      "spending": 88112.02280709383,
+      "income": 88112.02280709383,
+      "contributions": 0,
+      "flows": {
+        "tips": 88112.02280709383
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 15,
+      "calendarYear": 2040,
+      "spending": 90755.38349130667,
+      "income": 90755.38349130667,
+      "contributions": 0,
+      "flows": {
+        "tips": 90755.38349130667
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 16,
+      "calendarYear": 2041,
+      "spending": 93478.04499604586,
+      "income": 93478.04499604586,
+      "contributions": 0,
+      "flows": {
+        "tips": 93478.04499604586
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 17,
+      "calendarYear": 2042,
+      "spending": 96282.38634592723,
+      "income": 96282.38634592723,
+      "contributions": 0,
+      "flows": {
+        "tips": 96282.38634592723
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    }
+  ],
+  "summary": {
+    "endBalance": 0,
+    "endBalanceReal": 0,
+    "totalWithdrawn": 0,
+    "totalShortfall": 0,
+    "totalIncome": 1305695.264543502,
+    "totalContributions": 0,
+    "firstShortfallYear": null
+  }
+}
