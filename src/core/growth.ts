@@ -1,10 +1,8 @@
-/** Cumulative inflation factor after `years` years: (1 + rate)^years. */
-export const inflationFactor = (rate: number, years: number): number =>
-    (1 + rate) ** years;
-
 /**
- * Value in projection year `year` of an amount stated in today's dollars that
- * grows at `rate` from year 1: amount * (1 + rate)^(year - 1).
+ * Value in projection year `year` of an amount that grows at a fixed `rate`
+ * from year 1: amount * (1 + rate)^(year - 1). Used for a flow's
+ * `indexing: { rate }`. Growth with inflation uses the price index instead
+ * (topics/assumptions/schedule.ts), so inflation can vary by year.
  */
 export const amountInYear = (
     amount: number,

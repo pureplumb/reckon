@@ -1,6 +1,9 @@
+import type { EconomySlice } from "../topics/assumptions/types";
 import type { ScheduleYear } from "./schedule";
 
-export interface ProjectionYear extends ScheduleYear {
+// The row is the schedule row plus what the simulation adds, minus the
+// economy slice, which joins the output when slice 4d groups the row.
+export interface ProjectionYear extends Omit<ScheduleYear, keyof EconomySlice> {
     startBalance: number;
     withdrawal: number; // actual amount taken (capped at available balance)
     shortfall: number; // spending the portfolio couldn't cover: target - withdrawal

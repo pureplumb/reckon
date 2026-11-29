@@ -34,7 +34,7 @@ The design is in `design/architecture.md`. The rules most easily broken:
   - A topic imports only `core`, plus `topics/timeline/types`.
   - Topics never import from each other or from `engine`. When one topic needs
     another's data, the engine passes it as a plain value, e.g.
-    `birthYears: Record<string, number>` or `inflationRate: number`.
+    `birthYears: Record<string, number>` or a year's `priceIndex: number`.
 - **Imports inside `src/` are relative.** The `@/` alias isn't rewritten when
   the library is built. Tests use `@/`.
 - **Each topic folder** (`src/topics/<topic>/`) holds `types.ts`,
