@@ -1,0 +1,10 @@
+{
+  "timeline": { "startYear": 2026, "years": 10 },
+  "assumptions": { "returnRate": 0.04, "inflationRate": 0.02 },
+  "portfolio": { "startBalance": 120000 },
+  "spending": { "annual": 50000 },
+  "flows": [
+    { "id": "late-pension", "type": "income", "source": "pension",
+      "amount": 65000, "indexing": "inflation", "fromYear": 2031 }
+  ]
+}

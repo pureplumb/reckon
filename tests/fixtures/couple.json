@@ -1,0 +1,22 @@
+{
+  "timeline": { "startYear": 2026, "years": 12 },
+  "assumptions": { "returnRate": 0.05, "inflationRate": 0.03 },
+  "portfolio": { "startBalance": 750000 },
+  "spending": { "annual": 80000 },
+  "household": {
+    "people": [
+      { "id": "pat", "birthYear": 1960 },
+      { "id": "sam", "birthYear": 1963 }
+    ]
+  },
+  "flows": [
+    { "id": "pat-ss", "type": "income", "source": "socialSecurity",
+      "amount": 32000, "indexing": "inflation", "person": "pat", "fromAge": 67 },
+    { "id": "pat-pension", "type": "income", "source": "pension",
+      "amount": 18000, "indexing": "none", "person": "pat", "fromAge": 60 },
+    { "id": "sam-401k", "type": "contribution",
+      "amount": 23000, "person": "sam", "toAge": 65 },
+    { "id": "rental", "type": "income", "source": "other",
+      "amount": 12000, "indexing": "inflation", "fromYear": 2030 }
+  ]
+}

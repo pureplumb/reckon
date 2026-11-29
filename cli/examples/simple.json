@@ -1,0 +1,26 @@
+{
+  "timeline": {
+    "startYear": 2026,
+    "years": 17
+  },
+  "assumptions": {
+    "returnRate": 0.04,
+    "inflationRate": 0.03
+  },
+  "portfolio": {
+    "startBalance": 0
+  },
+  "spending": {
+    "annual": 60000
+  },
+  "flows": [
+    {
+      "id": "tips",
+      "type": "income",
+      "source": "TIPs",
+      "amount": 60000,
+      "indexing": "inflation",
+      "fromYear": 2026
+    }
+  ]
+}

@@ -3,7 +3,7 @@ export const inflationFactor = (rate: number, years: number): number =>
     (1 + rate) ** years;
 
 /**
- * Value in projection year `year` of an amount stated in year-1 dollars that
+ * Value in projection year `year` of an amount stated in today's dollars that
  * grows at `rate` from year 1: amount * (1 + rate)^(year - 1).
  */
 export const amountInYear = (

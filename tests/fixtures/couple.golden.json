@@ -1,0 +1,301 @@
+{
+  "years": [
+    {
+      "year": 1,
+      "calendarYear": 2026,
+      "spending": 80000,
+      "income": 18000,
+      "contributions": 23000,
+      "flows": {
+        "pat-ss": 0,
+        "pat-pension": 18000,
+        "sam-401k": 23000,
+        "rental": 0
+      },
+      "ages": {
+        "pat": 66,
+        "sam": 63
+      },
+      "startBalance": 750000,
+      "withdrawal": 62000,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 35550,
+      "endBalance": 746550,
+      "endBalanceReal": 724805.8252427184
+    },
+    {
+      "year": 2,
+      "calendarYear": 2027,
+      "spending": 82400,
+      "income": 50960,
+      "contributions": 23000,
+      "flows": {
+        "pat-ss": 32960,
+        "pat-pension": 18000,
+        "sam-401k": 23000,
+        "rental": 0
+      },
+      "ages": {
+        "pat": 67,
+        "sam": 64
+      },
+      "startBalance": 746550,
+      "withdrawal": 31440,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 36905.5,
+      "endBalance": 775015.5,
+      "endBalanceReal": 730526.4398152513
+    },
+    {
+      "year": 3,
+      "calendarYear": 2028,
+      "spending": 84872,
+      "income": 51948.799999999996,
+      "contributions": 23000,
+      "flows": {
+        "pat-ss": 33948.799999999996,
+        "pat-pension": 18000,
+        "sam-401k": 23000,
+        "rental": 0
+      },
+      "ages": {
+        "pat": 68,
+        "sam": 65
+      },
+      "startBalance": 775015.5,
+      "withdrawal": 32923.200000000004,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 38254.615000000005,
+      "endBalance": 803346.915,
+      "endBalanceReal": 735176.2288293417
+    },
+    {
+      "year": 4,
+      "calendarYear": 2029,
+      "spending": 87418.16,
+      "income": 52967.264,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 34967.264,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 0
+      },
+      "ages": {
+        "pat": 69,
+        "sam": 66
+      },
+      "startBalance": 803346.915,
+      "withdrawal": 34450.896,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 38444.800950000004,
+      "endBalance": 807340.8199500002,
+      "endBalanceReal": 717311.8617792074
+    },
+    {
+      "year": 5,
+      "calendarYear": 2030,
+      "spending": 90040.70479999999,
+      "income": 67522.38764,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 36016.281919999994,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 13506.10572
+      },
+      "ages": {
+        "pat": 70,
+        "sam": 67
+      },
+      "startBalance": 807340.8199500002,
+      "withdrawal": 22518.31715999999,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 39241.12513950001,
+      "endBalance": 824063.6279295002,
+      "endBalanceReal": 710844.5243434702
+    },
+    {
+      "year": 6,
+      "calendarYear": 2031,
+      "spending": 92741.92594399999,
+      "income": 69008.05926919999,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 37096.7703776,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 13911.288891599997
+      },
+      "ages": {
+        "pat": 71,
+        "sam": 68
+      },
+      "startBalance": 824063.6279295002,
+      "withdrawal": 23733.866674799996,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 40016.48806273501,
+      "endBalance": 840346.2493174351,
+      "endBalanceReal": 703776.753966509
+    },
+    {
+      "year": 7,
+      "calendarYear": 2032,
+      "spending": 95524.18372232,
+      "income": 70538.30104727599,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 38209.673488928,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 14328.627558347998
+      },
+      "ages": {
+        "pat": 72,
+        "sam": 69
+      },
+      "startBalance": 840346.2493174351,
+      "withdrawal": 24985.882675044006,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 40768.01833211956,
+      "endBalance": 856128.3849745106,
+      "endBalanceReal": 696110.7224428694
+    },
+    {
+      "year": 8,
+      "calendarYear": 2033,
+      "spending": 98389.9092339896,
+      "income": 72114.45007869428,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 39355.96369359584,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 14758.48638509844
+      },
+      "ages": {
+        "pat": 73,
+        "sam": 70
+      },
+      "startBalance": 856128.3849745106,
+      "withdrawal": 26275.45915529532,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 41492.64629096077,
+      "endBalance": 871345.5721101761,
+      "endBalanceReal": 687848.2409023325
+    },
+    {
+      "year": 9,
+      "calendarYear": 2034,
+      "spending": 101341.60651100927,
+      "income": 73737.8835810551,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 40536.64260440371,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 15201.240976651392
+      },
+      "ages": {
+        "pat": 74,
+        "sam": 71
+      },
+      "startBalance": 871345.5721101761,
+      "withdrawal": 27603.72292995418,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 42187.092459011095,
+      "endBalance": 885928.941639233,
+      "endBalanceReal": 678990.7645397887
+    },
+    {
+      "year": 10,
+      "calendarYear": 2035,
+      "spending": 104381.85470633955,
+      "income": 75410.02008848675,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 41752.741882535825,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 15657.278205950934
+      },
+      "ages": {
+        "pat": 75,
+        "sam": 72
+      },
+      "startBalance": 885928.941639233,
+      "withdrawal": 28971.8346178528,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 42847.85535106901,
+      "endBalance": 899804.9623724492,
+      "endBalanceReal": 669539.3970952162
+    },
+    {
+      "year": 11,
+      "calendarYear": 2036,
+      "spending": 107513.31034752974,
+      "income": 77132.32069114136,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 43005.3241390119,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 16126.996552129462
+      },
+      "ages": {
+        "pat": 76,
+        "sam": 73
+      },
+      "startBalance": 899804.9623724492,
+      "withdrawal": 30380.98965638838,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 43471.19863580304,
+      "endBalance": 912895.1713518639,
+      "endBalanceReal": 659494.8950888594
+    },
+    {
+      "year": 12,
+      "calendarYear": 2037,
+      "spending": 110738.70965795564,
+      "income": 78906.29031187561,
+      "contributions": 0,
+      "flows": {
+        "pat-ss": 44295.48386318226,
+        "pat-pension": 18000,
+        "sam-401k": 0,
+        "rental": 16610.806448693347
+      },
+      "ages": {
+        "pat": 77,
+        "sam": 74
+      },
+      "startBalance": 912895.1713518639,
+      "withdrawal": 31832.41934608003,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 44053.13760028919,
+      "endBalance": 925115.889606073,
+      "endBalanceReal": 648857.6718165233
+    }
+  ],
+  "summary": {
+    "endBalance": 925115.889606073,
+    "endBalanceReal": 648857.6718165233,
+    "totalWithdrawn": 377116.5882154148,
+    "totalShortfall": 0,
+    "totalIncome": 758245.776707729,
+    "totalContributions": 69000,
+    "firstShortfallYear": null
+  }
+}

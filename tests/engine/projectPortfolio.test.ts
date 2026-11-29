@@ -128,6 +128,22 @@ describe("withdrawals and growth", () => {
         });
     });
 
+    // Independent of the formula above: when the return equals inflation and
+    // nothing moves, the money keeps its value, so the real balance stays at
+    // the start balance. Dividing by (1 + inflation)^(year - 1) would show
+    // 3% real growth instead.
+    test("real balance is flat when the return equals inflation", () => {
+        const { years } = project({
+            assumptions: { returnRate: 0.03, inflationRate: 0.03 },
+            spending: { annual: 0 },
+            timeline: { years: 10 },
+        });
+        years.forEach((y) => {
+            expect(y.endBalance).toBeCloseTo(1_000_000 * 1.03 ** y.year);
+            expect(y.endBalanceReal).toBeCloseTo(1_000_000);
+        });
+    });
+
     test("summary totals match the yearly rows", () => {
         const { years, summary } = project({ timeline: { years: 30 } });
         expect(summary.endBalance).toBe(years.at(-1)!.endBalance);
@@ -268,6 +284,29 @@ describe("input validation", () => {
             flows: [{ id: "savings", type: "contribution", amount: 1, fromYear: 2029 }],
         };
         expect(() => projectPortfolio(input)).toThrow(/^flows\[0\]\.fromYear .* \(2030\), got 2029$/);
+    });
+
+    test("the household is validated, and before flows that refer to it", () => {
+        const input: ProjectionInput = {
+            ...example,
+            household: { people: [{ id: "pat", birthYear: 2030 }] },
+            flows: [{ id: "ss", type: "income", source: "socialSecurity",
+                amount: 1, indexing: "none", person: "alex" }],
+        };
+        expect(() => projectPortfolio(input)).toThrow(RangeError);
+        expect(() => projectPortfolio(input)).toThrow(/^household\.people\[0\]\.birthYear .*, got 2030$/);
+    });
+
+    test("flows are checked against the household's people", () => {
+        const input: ProjectionInput = {
+            ...example,
+            household: { people: [{ id: "pat", birthYear: 1960 }] },
+            flows: [{ id: "ss", type: "income", source: "socialSecurity",
+                amount: 1, indexing: "none", person: "alex" }],
+        };
+        expect(() => projectPortfolio(input)).toThrow('flows[0].person must name a person in household.people, got "alex"');
+        const ok = { ...input, flows: [{ ...input.flows![0]!, person: "pat", fromAge: 67 }] } as ProjectionInput;
+        expect(() => projectPortfolio(ok)).not.toThrow();
     });
 
     test("an invalid timeline is reported before flows that depend on it", () => {

@@ -1,0 +1,193 @@
+{
+  "years": [
+    {
+      "year": 1,
+      "calendarYear": 2026,
+      "spending": 50000,
+      "income": 0,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 0
+      },
+      "ages": {},
+      "startBalance": 120000,
+      "withdrawal": 50000,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 2800,
+      "endBalance": 72800,
+      "endBalanceReal": 71372.54901960785
+    },
+    {
+      "year": 2,
+      "calendarYear": 2027,
+      "spending": 51000,
+      "income": 0,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 0
+      },
+      "ages": {},
+      "startBalance": 72800,
+      "withdrawal": 51000,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 872,
+      "endBalance": 22672,
+      "endBalanceReal": 21791.618608227604
+    },
+    {
+      "year": 3,
+      "calendarYear": 2028,
+      "spending": 52020,
+      "income": 0,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 0
+      },
+      "ages": {},
+      "startBalance": 22672,
+      "withdrawal": 22672,
+      "shortfall": 29348,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 4,
+      "calendarYear": 2029,
+      "spending": 53060.399999999994,
+      "income": 0,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 0
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 53060.399999999994,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 5,
+      "calendarYear": 2030,
+      "spending": 54121.608,
+      "income": 0,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 0
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 54121.608,
+      "surplus": 0,
+      "growth": 0,
+      "endBalance": 0,
+      "endBalanceReal": 0
+    },
+    {
+      "year": 6,
+      "calendarYear": 2031,
+      "spending": 55204.040160000004,
+      "income": 71765.252208,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 71765.252208
+      },
+      "ages": {},
+      "startBalance": 0,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 16561.212048,
+      "growth": 662.4484819200001,
+      "endBalance": 17223.660529920002,
+      "endBalanceReal": 15294.117647058823
+    },
+    {
+      "year": 7,
+      "calendarYear": 2032,
+      "spending": 56308.1209632,
+      "income": 73200.55725216001,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 73200.55725216001
+      },
+      "ages": {},
+      "startBalance": 17223.660529920002,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 16892.43628896001,
+      "growth": 1364.6438727552004,
+      "endBalance": 35480.74069163521,
+      "endBalanceReal": 30888.119953863912
+    },
+    {
+      "year": 8,
+      "calendarYear": 2033,
+      "spending": 57434.28338246399,
+      "income": 74664.56839720318,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 74664.56839720318
+      },
+      "ages": {},
+      "startBalance": 35480.74069163521,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 17230.285014739195,
+      "growth": 2108.441028254976,
+      "endBalance": 54819.466734629386,
+      "endBalanceReal": 46787.88701178281
+    },
+    {
+      "year": 9,
+      "calendarYear": 2034,
+      "spending": 58582.96905011328,
+      "income": 76157.85976514725,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 76157.85976514725
+      },
+      "ages": {},
+      "startBalance": 54819.466734629386,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 17574.890715033973,
+      "growth": 2895.7742979865347,
+      "endBalance": 75290.1317476499,
+      "endBalanceReal": 62999.41420809227
+    },
+    {
+      "year": 10,
+      "calendarYear": 2035,
+      "spending": 59754.62843111554,
+      "income": 77681.0169604502,
+      "contributions": 0,
+      "flows": {
+        "late-pension": 77681.0169604502
+      },
+      "ages": {},
+      "startBalance": 75290.1317476499,
+      "withdrawal": 0,
+      "shortfall": 0,
+      "surplus": 17926.38852933466,
+      "growth": 3728.6608110793823,
+      "endBalance": 96945.18108806392,
+      "endBalanceReal": 79528.8144866823
+    }
+  ],
+  "summary": {
+    "endBalance": 96945.18108806392,
+    "endBalanceReal": 79528.8144866823,
+    "totalWithdrawn": 123672,
+    "totalShortfall": 136530.008,
+    "totalIncome": 373469.2545829607,
+    "totalContributions": 0,
+    "firstShortfallYear": 3
+  }
+}

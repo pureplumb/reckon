@@ -1,0 +1,40 @@
+{
+  "timeline": {
+    "startYear": 2026,
+    "years": 4
+  },
+  "assumptions": {
+    "returnRate": 0.05,
+    "inflationRate": 0.03
+  },
+  "portfolio": {
+    "startBalance": 500000
+  },
+  "spending": {
+    "annual": 60000
+  },
+  "flows": [
+    {
+      "id": "pension",
+      "type": "income",
+      "source": "pension",
+      "amount": 20000,
+      "indexing": "none"
+    },
+    {
+      "id": "ss",
+      "type": "income",
+      "source": "socialSecurity",
+      "amount": 24000,
+      "indexing": "inflation",
+      "fromYear": 2028
+    },
+    {
+      "id": "savings",
+      "type": "contribution",
+      "amount": 10000,
+      "indexing": "none",
+      "toYear": 2027
+    }
+  ]
+}

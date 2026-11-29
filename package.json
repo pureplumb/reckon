@@ -6,7 +6,9 @@
     "start": "bun src/index.ts",
     "dev": "bun --watch src/index.ts",
     "test": "bun test",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "show": "bun cli/show.ts",
+    "golden:update": "bun tests/helpers/update-goldens.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"

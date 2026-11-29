@@ -1,5 +1,6 @@
 import { expect } from "bun:test";
 import type { ProjectionResult } from "@/index";
+import { expectClose } from "./tolerance";
 
 /**
  * Checks the two equations every year must satisfy (architecture.md §4), with
@@ -7,18 +8,21 @@ import type { ProjectionResult } from "@/index";
  *   income + withdrawal + shortfall = spending + surplus
  *   endBalance = startBalance + contributions + surplus - withdrawal + growth
  * Also checks the balance never goes negative and each year starts where the
- * last one ended.
+ * last one ended. Amounts are compared within the shared tolerance
+ * (tests/helpers/tolerance.ts), which scales with their size.
  */
 export const expectEquationsHold = ({ years }: ProjectionResult): void => {
     years.forEach((y, i) => {
-        expect(y.income + y.withdrawal + y.shortfall).toBeCloseTo(
+        expectClose(
+            y.income + y.withdrawal + y.shortfall,
             y.spending + y.surplus,
-            6,
+            `year ${y.year} cash equation`,
         );
-        expect(y.endBalance).toBeCloseTo(
+        expectClose(
+            y.endBalance,
             y.startBalance + y.contributions + y.surplus - y.withdrawal +
                 y.growth,
-            6,
+            `year ${y.year} portfolio equation`,
         );
         expect(y.endBalance).toBeGreaterThanOrEqual(0);
         expect(y.shortfall).toBeGreaterThanOrEqual(0);

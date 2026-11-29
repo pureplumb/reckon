@@ -1,0 +1,61 @@
+{
+  "years": [
+    {
+      "year": 1,
+      "calendarYear": 2026,
+      "spending": 40000,
+      "income": 0,
+      "contributions": 0,
+      "flows": {},
+      "ages": {},
+      "startBalance": 1000000,
+      "withdrawal": 40000,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 48000,
+      "endBalance": 1008000,
+      "endBalanceReal": 978640.7766990291
+    },
+    {
+      "year": 2,
+      "calendarYear": 2027,
+      "spending": 41200,
+      "income": 0,
+      "contributions": 0,
+      "flows": {},
+      "ages": {},
+      "startBalance": 1008000,
+      "withdrawal": 41200,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 48340,
+      "endBalance": 1015140,
+      "endBalanceReal": 956866.8111980394
+    },
+    {
+      "year": 3,
+      "calendarYear": 2028,
+      "spending": 42436,
+      "income": 0,
+      "contributions": 0,
+      "flows": {},
+      "ages": {},
+      "startBalance": 1015140,
+      "withdrawal": 42436,
+      "shortfall": 0,
+      "surplus": 0,
+      "growth": 48635.200000000004,
+      "endBalance": 1021339.2,
+      "endBalanceReal": 934670.0502504285
+    }
+  ],
+  "summary": {
+    "endBalance": 1021339.2,
+    "endBalanceReal": 934670.0502504285,
+    "totalWithdrawn": 123636,
+    "totalShortfall": 0,
+    "totalIncome": 0,
+    "totalContributions": 0,
+    "firstShortfallYear": null
+  }
+}

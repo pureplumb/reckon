@@ -1,0 +1,44 @@
+{
+  "timeline": {
+    "startYear": 2026,
+    "years": 30
+  },
+  "assumptions": {
+    "returnRate": 0.06,
+    "inflationRate": 0.025
+  },
+  "portfolio": {
+    "startBalance": 633500
+  },
+  "spending": {
+    "annual": 60000
+  },
+  "household": {
+    "people": [
+      {
+        "id": "pat",
+        "birthYear": 1966
+      }
+    ]
+  },
+  "flows": [
+    {
+      "id": "tips-ladder",
+      "type": "income",
+      "source": "other",
+      "amount": 60000,
+      "indexing": "inflation",
+      "person": "pat",
+      "toAge": 69
+    },
+    {
+      "id": "pat-ss",
+      "type": "income",
+      "source": "socialSecurity",
+      "amount": 60000,
+      "indexing": "inflation",
+      "person": "pat",
+      "fromAge": 70
+    }
+  ]
+}
