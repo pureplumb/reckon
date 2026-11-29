@@ -3,6 +3,7 @@ import type { CashFlow, ProjectionInput } from "@/index";
 import { buildSchedule } from "@/engine/schedule";
 import { simulate } from "@/engine/simulate";
 import { expectEquationsHold } from "../helpers/equations";
+import { differences } from "../helpers/golden";
 
 /**
  * Builds the schedule and simulates (no validation; that is covered in
@@ -187,7 +188,14 @@ describe("no flows matches the stage 1 engine", () => {
         const expected = stage1(input);
         expect(years).toHaveLength(expected.years.length);
         years.forEach((y, i) => {
-            expect(y).toMatchObject(expected.years[i]!);
+            // Within the shared tolerance: stage 1 inflates with (1 + i) ** year,
+            // the engine with a running product (the price index), and the two
+            // can differ in the last binary digit (stage 4 decision F8).
+            const want = expected.years[i]!;
+            const got = Object.fromEntries(
+                Object.keys(want).map((k) => [k, y[k as keyof typeof y]]),
+            );
+            expect(differences(got, want, `year ${want.year}`)).toEqual([]);
             expect(y).toMatchObject({ income: 0, contributions: 0, surplus: 0, flows: {} });
         });
     });

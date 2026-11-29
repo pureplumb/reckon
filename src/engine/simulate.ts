@@ -1,5 +1,3 @@
-import type { Assumptions } from "../topics/assumptions/types";
-import { inflationFactor } from "../core/growth";
 import { type SimState, totalBalance } from "../core/state";
 import { depositContributions, reinvest } from "../topics/flows/steps";
 import { grow, initialState } from "../topics/portfolio/steps";
@@ -11,12 +9,11 @@ import { summarize } from "./summarize";
 
 /**
  * Runs one year's steps in the fixed order (architecture.md §3) and builds the
- * row. Changes `state` in place.
+ * row. Changes `state` in place. Reads only the schedule row and the state.
  */
 export const simulateYear = (
     state: SimState,
     s: ScheduleYear,
-    assumptions: Assumptions,
 ): ProjectionYear => {
     const startBalance = totalBalance(state);
 
@@ -40,20 +37,23 @@ export const simulateYear = (
     reinvest(state, surplus);
 
     // 5. portfolio: grow what's left
-    const growth = grow(state, assumptions.returnRate);
+    const growth = grow(state, s.nominalReturn);
 
     const endBalance = totalBalance(state);
 
+    // priceIndex and nominalReturn stay off the row until slice 4d groups it
+    // (design/drafts/foundations.md), so this slice changes no output.
+    const { priceIndex, nominalReturn: _, ...row } = s;
     return {
-        ...s, // year, calendarYear, spending, income, contributions, flows
+        ...row, // year, calendarYear, spending, income, contributions, flows, ages
         startBalance,
         withdrawal,
         shortfall,
         surplus,
         growth,
         endBalance,
-        endBalanceReal: endBalance /
-            inflationFactor(assumptions.inflationRate, s.year),
+        // An end-of-year balance, so the end-of-year index (math card 4)
+        endBalanceReal: endBalance / priceIndex.end,
     };
 };
 
@@ -68,7 +68,7 @@ export const simulate = (
 ): ProjectionResult => {
     const state = initialState(input.portfolio);
     const years = schedule.map((s) =>
-        simulateYear(state, s, input.assumptions)
+        simulateYear(state, s)
     );
     return { years, summary: summarize(years) };
 };

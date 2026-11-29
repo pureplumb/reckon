@@ -25,9 +25,16 @@ a number of years. Later stages (accounts, taxes, etc.) are listed in the
 - **Amounts are nominal by default:** all output amounts are nominal (dollars
   of that year) unless the name ends in `Real`, which means today's dollars.
   Money moves at the start of each year, so year `n`'s spending and flows are
-  at year-`n` prices, `(1 + inflation)^(n - 1)` times today's, while its end
-  balance is at the end of year `n`, `(1 + inflation)^n` times today's. So
-  `endBalanceReal = endBalance / (1 + inflation)^year`.
+  at the prices of the start of year `n`, while its end balance is at the end
+  of year `n`, a year of inflation later.
+- **The price index** tracks those prices: `I_1 = 1` and
+  `I_{n+1} = I_n × (1 + inflation)`, worked out once as a running product so
+  inflation could differ by year (see
+  [architecture.md](architecture.md#the-price-index)). Year `n` starts at
+  `I_n` and ends at `I_{n+1}`. With constant inflation, `I_n =
+  (1 + inflation)^(n - 1)`. So spending is `spending.annual × I_n` and
+  `endBalanceReal = endBalance / I_{n+1}`, which is
+  `endBalance / (1 + inflation)^year`.
 
 ## API
 
@@ -100,8 +107,9 @@ type CashFlow = Contribution | Income;
 Allowed ranges for each field are in [validation.md](validation.md#rules).
 
 A flow is active in calendar years `fromYear` to `toYear`. In an active year
-its amount is `amount * (1 + g)^(year - 1)`, where `g` is `inflationRate` for
-`"inflation"`, 0 for `"none"`, or the given rate. Like `spending`, it grows
+its amount is `amount × I_year` (the price index at the start of the year)
+for `"inflation"`, `amount` for `"none"`, or `amount * (1 + rate)^(year - 1)`
+for `{ rate }`. Like `spending`, it grows
 from year 1, so a flow starting in year 10 with `"inflation"` pays `amount` in
 today's dollars. Outside its active years it is 0.
 
@@ -181,7 +189,7 @@ interface ProjectionYear {
   surplus: number;         // income above spending, reinvested
   growth: number;          // investment return earned this year
   endBalance: number;      // nominal
-  endBalanceReal: number;  // in today's dollars: endBalance / (1 + inflation)^year
+  endBalanceReal: number;  // in today's dollars: endBalance / the price index at the end of the year
 }
 
 interface ProjectionSummary {
@@ -205,8 +213,9 @@ interface ProjectionResult {
 The engine runs in two stages (see [architecture.md](architecture.md)):
 
 1. **`buildSchedule`** (`src/engine/schedule.ts`) works out everything fixed by
-   the input, one row per year: the year, the spending target, each flow's
-   amount with the income and contribution totals, and each person's age.
+   the input, one row per year: the year, the price index and the return,
+   the spending target, each flow's amount with the income and contribution
+   totals, and each person's age.
 2. **`simulate`** (`src/engine/simulate.ts`) walks the schedule with the
    balance, running each year's steps in a fixed order, then calculates the
    summary from the finished rows.
@@ -277,12 +286,16 @@ is `null`.
 
 The schedule `buildSchedule` produces for it, before any balance is known:
 
-| Year | Calendar | Spending  | pension   | ss        | savings   | Income    | Contributions |
-|------|----------|-----------|-----------|-----------|-----------|-----------|---------------|
-| 1    | 2026     | 60,000.00 | 20,000.00 | 0.00      | 10,000.00 | 20,000.00 | 10,000.00     |
-| 2    | 2027     | 61,800.00 | 20,000.00 | 0.00      | 10,000.00 | 20,000.00 | 10,000.00     |
-| 3    | 2028     | 63,654.00 | 20,000.00 | 25,461.60 | 0.00      | 45,461.60 | 0.00          |
-| 4    | 2029     | 65,563.62 | 20,000.00 | 26,225.45 | 0.00      | 46,225.45 | 0.00          |
+| Year | Calendar | Index (start → end) | Spending  | pension   | ss        | savings   | Income    | Contributions |
+|------|----------|---------------------|-----------|-----------|-----------|-----------|-----------|---------------|
+| 1    | 2026     | 1 → 1.03            | 60,000.00 | 20,000.00 | 0.00      | 10,000.00 | 20,000.00 | 10,000.00     |
+| 2    | 2027     | 1.03 → 1.0609       | 61,800.00 | 20,000.00 | 0.00      | 10,000.00 | 20,000.00 | 10,000.00     |
+| 3    | 2028     | 1.0609 → 1.092727   | 63,654.00 | 20,000.00 | 25,461.60 | 0.00      | 45,461.60 | 0.00          |
+| 4    | 2029     | 1.092727 → 1.125509 | 65,563.62 | 20,000.00 | 26,225.45 | 0.00      | 46,225.45 | 0.00          |
+
+Spending is $60,000 × the start index (year 3: × 1.0609); `ss` is $24,000 ×
+the start index once active (year 3: × 1.0609 = 25,461.60). Each year's end
+index is the next year's start; `endBalanceReal` divides by it.
 
 Without flows: $1,000,000, 5% return, 3% inflation, $40,000 spending:
 

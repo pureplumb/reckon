@@ -62,6 +62,23 @@ describe("worked example", () => {
     );
 });
 
+describe("price index", () => {
+    test("each row carries the index at its start and end (3% inflation)", () => {
+        const rows = buildSchedule(example);
+        expect(rows.map((r) => r.priceIndex.start)).toEqual([
+            1,
+            1.03,
+            expect.closeTo(1.0609, 12),
+            expect.closeTo(1.092727, 12),
+        ]);
+        // One year's end is the next year's start: the same number, not recomputed
+        rows.slice(0, -1).forEach((r, i) =>
+            expect(r.priceIndex.end).toBe(rows[i + 1]!.priceIndex.start)
+        );
+        expect(rows[3]!.priceIndex.end).toBeCloseTo(1.03 ** 4, 12);
+    });
+});
+
 describe("rows", () => {
     test("one row per year, in order, with matching calendar years", () => {
         const schedule = buildSchedule({
@@ -84,6 +101,8 @@ describe("rows", () => {
                 "contributions",
                 "flows",
                 "income",
+                "nominalReturn",
+                "priceIndex",
                 "spending",
                 "year",
             ],
@@ -172,13 +191,16 @@ describe("flows", () => {
 });
 
 describe("independence from the portfolio", () => {
-    test("startBalance and returnRate don't change the schedule", () => {
+    test("startBalance doesn't change the schedule; returnRate changes only nominalReturn", () => {
         const other = buildSchedule({
             ...example,
             portfolio: { startBalance: 1 },
             assumptions: { ...example.assumptions, returnRate: -0.5 },
         });
-        expect(other).toEqual(buildSchedule(example));
+        const withoutReturn = (rows: ReturnType<typeof buildSchedule>) =>
+            rows.map(({ nominalReturn: _, ...rest }) => rest);
+        expect(withoutReturn(other)).toEqual(withoutReturn(buildSchedule(example)));
+        expect(other.every((r) => r.nominalReturn === -0.5)).toBe(true);
     });
 
     test("doesn't modify the input", () => {

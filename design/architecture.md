@@ -25,13 +25,14 @@ src/
 ├── core/                       shared building blocks; imports nothing from the project
 │   ├── check.ts                checkRange
 │   ├── limits.ts               LIMITS
-│   ├── growth.ts               inflationFactor, amountInYear
-│   ├── indexing.ts             Indexing, rateFor
+│   ├── growth.ts               amountInYear (growth at a fixed rate)
+│   ├── indexing.ts             Indexing, indexedAmount
 │   └── state.ts                SimState, totalBalance, deposit, withdrawUpTo (stage 2)
 ├── topics/                     one folder per topic
 │   ├── timeline/               Timeline, YearRef, projectionYears
 │   ├── assumptions/            Assumptions
 │   ├── portfolio/              Portfolio; steps: initialState, grow
+│   ├── assumptions/            Assumptions, EconomySlice; priceIndexes, inflationByYear, economyFor (stage 4)
 │   ├── spending/               SpendingInput, SpendingSlice, spendingFor; steps: withdrawForSpending
 │   ├── flows/                  CashFlow, Contribution, Income, FlowsSlice, flowForYear,
 │   │                           activeYears; validateFlows; steps: depositContributions, reinvest
@@ -90,7 +91,7 @@ Imports go one way only: `core` ← `topics` ← `engine` ← `index.ts`.
   topics. When one topic needs another's data, the engine passes it as a
   plain value: flows take the household's birth years as
   `Record<string, number>`, not the `Household` type, and spending takes
-  `inflationRate: number`, not `Assumptions`.
+  the year's `priceIndex: number`, not `Assumptions`.
 - `engine` imports topics, and only `index.ts` imports `engine`.
 
 This rules out circular imports, and each topic can be tested without the
@@ -183,8 +184,31 @@ export const projectionYears = ({ startYear, years }: Timeline): YearRef[] =>
   off-by-one mistakes.
 - `projectionYears` takes only the `timeline` group, following the
   topic-module rule.
-- Builders use `y.year` for growth (`(1 + g) ** (y.year - 1)`) and
-  `y.calendarYear` for date checks (a flow's `fromYear` and `toYear`).
+- Builders use `y.year` for growth at a fixed rate (`(1 + g) ** (y.year - 1)`),
+  the price index for growth with inflation (below), and `y.calendarYear` for
+  date checks (a flow's `fromYear` and `toYear`).
+
+### The price index
+
+Inflation is applied through a **price index**, worked out once for the
+whole projection, like the calendar years (math card 2 in
+[math-background.md](explain/math-background.md)):
+
+```ts
+// topics/assumptions/schedule.ts
+priceIndexes([0.03, 0.03, 0.03]) // → [1, 1.03, 1.0609, 1.092727]: I_1 = 1, I_{n+1} = I_n × (1 + i_n)
+```
+
+- It's a running product, not `(1 + i) ** n`, so inflation can differ every
+  year. Today the input gives one rate (`inflationByYear` repeats it); when
+  stage 10 accepts a sequence, only `inflationByYear` changes.
+- Each row carries `priceIndex: { start, end }`: the index at the start of
+  its year and at the end. Amounts that move at the start of the year
+  (spending, flows) use `start`; end-of-year balances use `end` (math card 4).
+- Builders receive the year's index as a plain number, never the
+  assumptions, following the [dependency rule](#dependency-rule).
+- Until slice 4d groups the output row, `priceIndex` and `nominalReturn` are
+  on the schedule row only; `simulateYear` leaves them off the output.
 
 ### Building the schedule
 
@@ -194,20 +218,25 @@ from each topic's builder:
 ```ts
 const buildSchedule = (input: ProjectionInput): ScheduleYear[] => {
   const birthYears = birthYearsOf(input.household);         // { pat: 1960, … }; {} with no household
-  return projectionYears(input.timeline).map((y) => ({
-    ...y,                                                    // year, calendarYear
-    ...spendingFor(input.spending, input.assumptions.inflationRate, y),    // spending
-    ...flowForYear(input.flows ?? [], y, input.timeline, input.assumptions.inflationRate, birthYears),
-                                                             // income, contributions, flows
-    ...agesFor(input.household, y),                          // ages
-    // stage 4: priceIndex, alive; stage 5: ...rmdDivisorFor(…, y), ladder rungs
-  }));
+  const indexes = priceIndexes(inflationByYear(input.assumptions, input.timeline.years));
+  return projectionYears(input.timeline).map((y) => {
+    const economy = economyFor(input.assumptions, indexes, y); // priceIndex, nominalReturn
+    return {
+      ...y,                                                    // year, calendarYear
+      ...economy,
+      ...spendingFor(input.spending, economy.priceIndex.start),  // spending
+      ...flowForYear(input.flows ?? [], y, input.timeline, economy.priceIndex.start, birthYears),
+                                                               // income, contributions, flows
+      ...agesFor(input.household, y),                          // ages
+      // stage 4: alive; stage 5: ...rmdDivisorFor(…, y), ladder rungs
+    };
+  });
 };
 ```
 
 **Each builder takes only the groups it uses, plus the `YearRef`**, and
 returns only its own slice, e.g.
-`flowForYear(flows, y, timeline, inflationRate, birthYears): FlowsSlice`. Builders never take
+`flowForYear(flows, y, timeline, priceIndex, birthYears): FlowsSlice`. Builders never take
 the whole `ProjectionInput`: that type lives in `engine`, and importing it
 would break the [dependency rule](#dependency-rule). Taking only their own
 groups also makes each builder's needs obvious, and its tests build only what

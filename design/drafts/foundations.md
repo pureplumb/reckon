@@ -291,7 +291,7 @@ within F8's tolerance.
 ### Progress
 
 - [x] 4a. Goldens and the property-test helper (2026-11-28)
-- [ ] 4b. Price index
+- [x] 4b. Price index (2026-11-29)
 - [ ] 4c. Ledger and `move`
 - [ ] 4d. Grouped rows *(breaking: output)*
 - [ ] 4e. Real summary totals

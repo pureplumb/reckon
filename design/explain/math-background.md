@@ -90,7 +90,8 @@ I_{n+1} = I_n × (1 + i_n)
 - `i_n`: the inflation rate during year `n` (may differ every year)
 
 - **From:** card 1 with a different rate each year. With constant `i`,
-  `I_n = (1 + i)^(n−1)`, which is today's `amountInYear`.
+  `I_n = (1 + i)^(n−1)`. Reckon builds it as the running product
+  (`priceIndexes` in `topics/assumptions/schedule.ts`).
 - **Example:** 3% then 4% inflation: `I_2 = 1.03`, `I_3 = 1.03 × 1.04 =
   1.0712`. A $100 cost today costs $107.12 at the start of year 3.
 - **Why it matters:** `(1 + i)^n` silently assumes `i` never changes. The

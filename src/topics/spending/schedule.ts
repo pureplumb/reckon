@@ -1,12 +1,13 @@
-import { amountInYear } from "../../core/growth";
-import type { YearRef } from "../timeline/types";
 import type { SpendingInput, SpendingSlice } from "./types";
 
-/** Spending in year `yearref`: the year-1 amount grown by inflation. */
+/**
+ * Spending for a year: the amount in today's dollars × the price index at the
+ * start of that year (math card 2). Spending moves at the start of the year,
+ * so year 1 (index 1) is the amount as given.
+ */
 export const spendingFor = (
     spending: SpendingInput,
-    inflationRate: number,
-    yearref: YearRef,
+    priceIndex: number,
 ): SpendingSlice => ({
-    spending: amountInYear(spending.annual, inflationRate, yearref.year),
+    spending: spending.annual * priceIndex,
 });

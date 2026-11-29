@@ -1,7 +1,6 @@
 // Schedule builder for cash flows (design/projection.md#input). Used by
 // engine/schedule.ts buildSchedule.
-import { amountInYear } from "../../core/growth";
-import { rateFor } from "../../core/indexing";
+import { indexedAmount } from "../../core/indexing";
 import type { Timeline, YearRef } from "../timeline/types";
 import type { CashFlow, FlowsSlice } from "./types";
 
@@ -28,12 +27,16 @@ export const activeYears = (
     };
 };
 
-/** A flow's amount in year `y`: 0 outside its active calendar years. */
+/**
+ * A flow's amount in year `y`: 0 outside its active calendar years. Inside
+ * them, its amount in today's dollars grown by its `indexing`, using
+ * `priceIndex`, the price index at the start of year `y`, for "inflation".
+ */
 export const flowAmount = (
     cf: CashFlow,
     y: YearRef,
     timeline: Timeline,
-    inflationRate: number,
+    priceIndex: number,
     birthYears: Record<string, number> = {},
 ): number => {
     // A fromAge before the projection gives a fromYear before startYear, so
@@ -41,8 +44,7 @@ export const flowAmount = (
     const { fromYear, toYear } = activeYears(cf, timeline, birthYears);
     if (y.calendarYear < fromYear || y.calendarYear > toYear) return 0;
 
-    const rate = rateFor(cf.indexing ?? "none", inflationRate);
-    return amountInYear(cf.amount, rate, y.year);
+    return indexedAmount(cf.amount, cf.indexing ?? "none", priceIndex, y.year);
 };
 
 /** Each flow's amount in year `y`, keyed by flow id. */
@@ -50,13 +52,13 @@ export const amounts = (
     flows: CashFlow[],
     y: YearRef,
     timeline: Timeline,
-    inflationRate: number,
+    priceIndex: number,
     birthYears: Record<string, number> = {},
 ): Record<string, number> =>
     Object.fromEntries(
         flows.map((f) => [
             f.id,
-            flowAmount(f, y, timeline, inflationRate, birthYears),
+            flowAmount(f, y, timeline, priceIndex, birthYears),
         ]),
     );
 
@@ -68,10 +70,10 @@ export const flowForYear = (
     flows: CashFlow[],
     y: YearRef,
     timeline: Timeline,
-    inflationRate: number,
+    priceIndex: number,
     birthYears: Record<string, number> = {},
 ): FlowsSlice => {
-    const records = amounts(flows, y, timeline, inflationRate, birthYears);
+    const records = amounts(flows, y, timeline, priceIndex, birthYears);
 
     const TOTAL_FOR = {
         income: "income",
